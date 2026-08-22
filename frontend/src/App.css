@@ -1,0 +1,613 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #090d16;
+  color: #e2e8f0;
+}
+
+/* Custom Cyberpunk Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+.cyber-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.cyber-sidebar {
+  width: 280px;
+  background: #0b1120;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cyber-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.cyber-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+.cyber-brand h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.tech-badge {
+  font-size: 10px;
+  background: #ff0055;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.sub-text {
+  font-size: 11px;
+  color: #64748b;
+  margin: 2px 0 0;
+  font-family: 'Fira Code', monospace;
+}
+
+.cyber-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: white;
+}
+
+.nav-item.active {
+  background: rgba(0, 242, 254, 0.08);
+  border-color: rgba(0, 242, 254, 0.3);
+  color: #00f2fe;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+}
+
+.sidebar-status-box {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pulse-indicator {
+  position: relative;
+  width: 10px;
+  height: 10px;
+}
+
+.pulse-indicator .dot {
+  width: 10px;
+  height: 10px;
+  background: #00ff88;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.pulse-indicator .pulse {
+  width: 10px;
+  height: 10px;
+  background: #00ff88;
+  border-radius: 50%;
+  position: absolute;
+  animation: pulse-ring 1.8s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.status-title {
+  font-size: 10px;
+  font-family: 'Fira Code', monospace;
+  color: #64748b;
+  margin: 0;
+}
+
+.status-val {
+  font-size: 12px;
+  color: #e2e8f0;
+  font-weight: 600;
+  margin: 2px 0 0;
+}
+
+/* Main Dashboard Layout */
+.cyber-main {
+  flex: 1;
+  padding: 35px 40px;
+  overflow-y: auto;
+}
+
+.cyber-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: #00f2fe;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blink {
+  color: #00ff88;
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cyber-topbar h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cyber-badge {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cyber-badge.green {
+  border-color: rgba(0, 255, 136, 0.3);
+  color: #00ff88;
+}
+
+.cyber-badge.purple {
+  border-color: rgba(168, 85, 247, 0.3);
+  color: #c084fc;
+}
+
+.status-dot.green {
+  width: 6px;
+  height: 6px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff88;
+}
+
+/* Cyber Cards & Grid */
+.cyber-card {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.metric-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.metric-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+
+.danger-text {
+  color: #ff0055;
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+}
+
+.glow-text {
+  color: #00f2fe;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.metric-trend {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.metric-trend.positive {
+  color: #00ff88;
+}
+
+.metric-trend.negative {
+  color: #ff0055;
+}
+
+/* Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.chart-panel h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chart-container {
+  height: 280px;
+  position: relative;
+}
+
+.doughnut-box {
+  display: flex;
+  justify-content: center;
+}
+
+/* Analyzer Section */
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 25px;
+}
+
+.cyber-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: #00f2fe;
+  margin: 0 0 4px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.glow-icon {
+  font-size: 28px;
+}
+
+.cyber-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  font-family: 'Fira Code', monospace;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+  border-color: #00f2fe;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+}
+
+.input-unit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: #64748b;
+  font-family: 'Fira Code', monospace;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+select {
+  width: 100%;
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.cyber-btn {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  color: #090d16;
+  font-weight: 800;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.cyber-btn:hover {
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Result Panel */
+.empty-state {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin-top: 20px;
+  color: #64748b;
+}
+
+.assessment-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.assessment-card.safe {
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.assessment-card.threat {
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  background: rgba(255, 0, 85, 0.05);
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.badge-icon {
+  font-size: 32px;
+}
+
+.status-label {
+  font-size: 10px;
+  font-family: 'Fira Code', monospace;
+  color: #64748b;
+}
+
+.status-text {
+  margin: 2px 0 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+}
+
+.risk-meter-box {
+  margin: 20px 0;
+}
+
+.meter-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.text-danger {
+  color: #ff0055;
+  font-weight: 700;
+}
+
+.text-safe {
+  color: #00ff88;
+  font-weight: 700;
+}
+
+.cyber-progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fill-danger {
+  background: #ff0055;
+  box-shadow: 0 0 10px #ff0055;
+}
+
+.fill-safe {
+  background: #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.vector-breakdown h4 {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0 0 10px;
+}
+
+.vector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-family: 'Fira Code', monospace;
+  color: #cbd5e1;
+}
+
+/* History Table */
+.cyber-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.cyber-table th,
+.cyber-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+.cyber-table th {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.code-font {
+  font-family: 'Fira Code', monospace;
+  color: #00f2fe;
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill-danger {
+  background: rgba(255, 0, 85, 0.15);
+  color: #ff0055;
+  border: 1px solid rgba(255, 0, 85, 0.3);
+}
+
+.pill-safe {
+  background: rgba(0, 255, 136, 0.15);
+  color: #00ff88;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.chart-container .empty-state {
+  height: 100%;
+  border: none;
+  margin-top: 0;
+}
